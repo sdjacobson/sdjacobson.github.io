@@ -118,9 +118,33 @@
   <div class="note">The build is agent-assisted by design. That's the point: the skill is in the architecture, the guardrails, and the verification — not in typing every line by hand.</div>
 </div></section>
 
+<section id="experience"><div class="wrap reveal">
+  <h2><span class="num">Experience</span>Professional background</h2>
+  <p class="lead">Nearly three decades building and automating infrastructure — from enterprise system administration to cloud and automation engineering at Comcast — now extending that foundation into agentic AI systems.</p>
+  <div class="grid">
+    <div class="card"><h3>Comcast · Engineer 4, Product Development &amp; Engineering <span class="mut" style="font-size:13px;font-weight:400">2021–present</span></h3><p>Cloud Solutions, Open Source Ambassador &amp; Developer Advocate. VMware Aria Automation (vRA / vRO), VMware Cloud Foundation 3.9–5.x, vSphere. Ansible, PowerShell, Python. Block &amp; object storage — vSAN, S3, EMC VNX, Dell PowerFlex, NetApp. HCI (Dell VxRail, Cisco UCS). NSX-T distributed firewall. Docker &amp; Kubernetes. ELK / Grafana. OpenStack automation with Terraform.</p></div>
+    <div class="card"><h3>Comcast · Engineer 3 <span class="mut" style="font-size:13px;font-weight:400">2019–2021</span></h3><p>VMware Cloud Foundation 3.x and vRealize Automation 8.x (JavaScript / TypeScript / PowerShell), vRA Build Tools. Managed a vSphere 6.x→7.x upgrade and decommission. Infrastructure-as-code with Terraform, configuration-as-code with Ansible.</p></div>
+    <div class="card"><h3>Turnberry Solutions (Comcast) · Support Engineer III <span class="mut" style="font-size:13px;font-weight:400">2016–2019</span></h3><p>Windows &amp; CentOS administration, MS SQL troubleshooting, IIS, Batch / PowerShell / Linux scripting, and monitoring stacks (Nagios, CollectD, Graphite, SiteScope).</p></div>
+    <div class="card"><h3>Sungard Availability Services · Systems &amp; Recovery Engineer <span class="mut" style="font-size:13px;font-weight:400">2013–2016</span></h3><p>Virtualization (ESXi, vCenter, SRM, Hyper-V, Citrix), backup &amp; recovery (NetBackup, CommVault, EMC, TSM), database recovery (MS SQL, MySQL, Oracle RAC), Linux administration, orchestration (Chef, Puppet, CFEngine), SAN / NAS provisioning (EMC VMAX, NetApp, 3Par).</p></div>
+  </div>
+  <p class="mut" style="margin-top:14px">Earlier (2000–2013): system administration and support roles across Windows and Linux — virtualization, storage, Active Directory, and networking — at DialConnection, Franklin Institute, Exodus24x7, and others.</p>
+  <div class="note">Drexel University (Information Systems) · Linux Foundation Certified System Administrator (LFCS, 2015).</div>
+</div></section>
+
 <section id="work"><div class="wrap">
+  <div class="reveal" style="margin-top:64px">
+    <h2><span class="num">Case study 01</span>Local inference infrastructure</h2>
+    <p class="lead">Running the models that power the agents locally — an OpenAI-compatible endpoint on a single GPU, with memory engineered to fit and benchmarks to choose what to run.</p>
+    <div class="grid">
+      <div class="card"><h3>Serving</h3><p>Strata / llama.cpp serving Qwen-family models on an RTX 5080 (16&nbsp;GB VRAM), exposed as an OpenAI-compatible API. KV-streaming keeps long contexts in system RAM; a memory guard refuses to start when resources are tight.</p></div>
+      <div class="card"><h3>Dual-provider</h3><p>Coexists with Ollama — switch the active backend by config, not by tearing anything down. The agents and the interactive tools can point at different models.</p></div>
+      <div class="card"><h3>Bake-offs</h3><p>Benchmarked candidate models on real agent workloads: one finished 13/15 cleanly, one was unusable (reasoning loops), and the keeper ran <b>10/10 at 244 tokens/sec</b> — which is what the scheduled agents use.</p></div>
+      <div class="card"><h3>Economics</h3><p>~128k context, 244 tok/s, and effectively zero marginal cost per call — the reason scheduled agent work runs on local inference instead of a metered API.</p></div>
+    </div>
+  </div>
+
   <div class="reveal">
-    <h2><span class="num">Case study 01</span>Job-search automation pipeline</h2>
+    <h2><span class="num">Case study 02</span>Job-search automation pipeline</h2>
     <p class="lead">A human-gated pipeline that aggregates job listings across many applicant-tracking systems, scores them against a weighted rubric, and only submits applications a person has approved.</p>
     <div class="flow">
       <div class="node"><b>Sources</b><small>Greenhouse · Ashby · Lever · Workday · Oracle CX · SmartRecruiters · custom HTML · LinkedIn</small></div>
@@ -148,22 +172,11 @@
   </div>
 
   <div class="reveal" style="margin-top:64px">
-    <h2><span class="num">Case study 02</span>Local inference infrastructure</h2>
-    <p class="lead">Running the models that power the agents locally — an OpenAI-compatible endpoint on a single GPU, with memory engineered to fit and benchmarks to choose what to run.</p>
-    <div class="grid">
-      <div class="card"><h3>Serving</h3><p>Strata / llama.cpp serving Qwen-family models on an RTX 5080 (16&nbsp;GB VRAM), exposed as an OpenAI-compatible API. KV-streaming keeps long contexts in system RAM; a memory guard refuses to start when resources are tight.</p></div>
-      <div class="card"><h3>Dual-provider</h3><p>Coexists with Ollama — switch the active backend by config, not by tearing anything down. The agents and the interactive tools can point at different models.</p></div>
-      <div class="card"><h3>Bake-offs</h3><p>Benchmarked candidate models on real agent workloads: one finished 13/15 cleanly, one was unusable (reasoning loops), and the keeper ran <b>10/10 at 244 tokens/sec</b> — which is what the scheduled agents use.</p></div>
-      <div class="card"><h3>Economics</h3><p>~128k context, 244 tok/s, and effectively zero marginal cost per call — the reason scheduled agent work runs on local inference instead of a metered API.</p></div>
-    </div>
-  </div>
-
-  <div class="reveal" style="margin-top:64px">
     <h2><span class="num">Case study 03</span>Agentic skills system</h2>
     <p class="lead">Agent reliability is mostly encoded knowledge. I maintain a set of reusable "skills" — versioned, portable workflow knowledge the agents load on demand — so hard-won lessons compound instead of being re-learned.</p>
     <div class="grid">
-      <div class="card"><h3>job-pipeline</h3><p>Applicant-tracking quirks, gate rules, digest formatting, and the approval flow — the operational memory behind case study 01.</p></div>
-      <div class="card"><h3>blackwell-local-inference</h3><p>VRAM and KV budgeting, memory-guard failures, and model-selection research for case study 02.</p></div>
+      <div class="card"><h3>job-pipeline</h3><p>Applicant-tracking quirks, gate rules, digest formatting, and the approval flow — the operational memory behind case study 02.</p></div>
+      <div class="card"><h3>blackwell-local-inference</h3><p>VRAM and KV budgeting, memory-guard failures, and model-selection research for case study 01.</p></div>
       <div class="card"><h3>inbound-email-provenance</h3><p>Verifying who actually sent a message before acting on it — provenance over display name.</p></div>
       <div class="card"><h3>guardrail-enforcement</h3><p>Encoding claimed invariants as executable mechanisms, not prose or grep — so a rule can't be quietly violated.</p></div>
     </div>
