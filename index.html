@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Scott Jacobson — Platform Engineer · Agentic AI Systems</title>
-<meta name="description" content="Scott Jacobson: 25+ years of production infrastructure engineering, now building agentic AI systems — local inference on owned hardware, human-gated automation pipelines, verified output. Open to remote AI / platform / automation roles.">
+<meta name="description" content="Scott Jacobson: nearly three decades of production infrastructure engineering, now building agentic AI systems — local inference on owned hardware, human-gated automation pipelines, verified output. Open to remote AI / platform / automation roles.">
 <meta property="og:title" content="Scott Jacobson — Platform Engineer · Agentic AI Systems">
-<meta property="og:description" content="25+ years of production infrastructure. Now I build the AI agents that do the work — human-gated, verified, and cheap to run.">
+<meta property="og:description" content="Nearly three decades of production infrastructure. Now I build the AI agents that do the work — human-gated, verified, and cheap to run.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sdjacobson.github.io/">
 <meta name="twitter:card" content="summary">
@@ -25,9 +25,9 @@
 <style>
   :root{
     --bg:#0d1117; --bg2:#161b22; --card:#11161d; --line:#232a33;
-    --ink:#e6edf3; --mut:#8b949e; --acc:#22d3ee; --acc2:#3fb950; --blue:#58a6ff;
+    --ink:#e6edf3; --mut:#8b949e; --acc:#22d3ee; --good:#3fb950; --blue:#58a6ff;
     --grad:linear-gradient(120deg,#22d3ee,#818cf8 55%,#a78bfa);
-    --max:1080px;
+    --max:920px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -38,82 +38,63 @@
     background:radial-gradient(620px 420px at 85% -10%,rgba(34,211,238,.13),transparent 60%),
                radial-gradient(520px 360px at 5% 5%,rgba(167,139,250,.11),transparent 55%)}
   a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
-  a:focus-visible, .btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-  section{padding:72px 0;border-bottom:1px solid var(--line)}
-  h1,h2,h3{line-height:1.2;letter-spacing:-0.02em}
-  h2{font-size:30px;margin-bottom:8px}
-  h2 .num{font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:10px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  h3{font-size:19px;margin:18px 0 6px}
+  section{padding:60px 0;border-bottom:1px solid var(--line)}
+  h1,h2,h3{line-height:1.25;letter-spacing:-0.02em}
+  h2{font-size:28px;margin-bottom:6px}
+  h2 .num{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:8px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   p{margin:10px 0}
   .mut{color:var(--mut)}
-  .lead{font-size:18px;color:var(--mut);max-width:760px}
+  .lead{font-size:17px;color:var(--mut);max-width:720px}
 
-  /* nav */
-  nav{position:sticky;top:0;z-index:10;background:rgba(13,17,23,.85);backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-  nav .brand{font-weight:700;letter-spacing:-.01em}
+  nav{position:sticky;top:0;z-index:10;background:rgba(13,17,23,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+  nav .brand{font-weight:700}
   nav .brand span{color:var(--acc)}
   nav a{margin-left:20px;font-size:14px;color:var(--mut)} nav a:hover{color:var(--ink);text-decoration:none}
 
-  /* hero */
-  .hero{padding:96px 0 64px}
+  .hero{padding:84px 0 52px}
   .hero .tag{display:inline-block;font-size:13px;color:var(--acc);border:1px solid var(--line);
-    padding:5px 12px;border-radius:999px;margin-bottom:22px;background:var(--bg2)}
-  .hero h1{font-size:52px;max-width:860px}
+    padding:5px 12px;border-radius:999px;margin-bottom:20px;background:var(--bg2)}
+  .hero h1{font-size:44px;max-width:800px}
   .hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{font-size:20px;color:var(--mut);max-width:720px;margin-top:18px}
-  .hero .cta{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+  .hero p{font-size:18px;color:var(--mut);max-width:680px;margin-top:16px}
+  .hero .cta{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
   .btn{display:inline-block;padding:11px 20px;border-radius:8px;font-size:15px;font-weight:600;
     border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
   .btn.primary{background:linear-gradient(120deg,#22d3ee,#38bdf8 55%,#3b82f6);color:#04121c;border-color:transparent;box-shadow:0 6px 20px -8px rgba(56,189,248,.45)}
   .btn:hover{text-decoration:none;filter:brightness(1.08)}
 
-  /* proof strip */
-  .proof{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;
-    background:var(--card);overflow:hidden;margin-top:44px}
-  .proof .cell{flex:1;min-width:170px;padding:18px 22px;border-right:1px solid var(--line)}
+  .proof{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;margin-top:36px}
+  .proof .cell{flex:1;min-width:170px;padding:16px 20px;border-right:1px solid var(--line)}
   .proof .cell:last-child{border-right:none}
-  .proof b{display:block;font-size:26px;letter-spacing:-.02em;background:var(--grad);
-    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .proof b{display:block;font-size:24px;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .proof span{font-size:13px;color:var(--mut)}
 
-  /* flow diagram */
-  .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:26px 0}
-  .flow .node{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);
-    border-radius:10px;padding:14px 16px;position:relative}
-  .flow .node b{display:block;font-size:14px;margin-bottom:4px}
-  .flow .node small{color:var(--mut);font-size:12.5px;line-height:1.45;display:block}
-  .flow .arrow{display:flex;align-items:center;color:var(--acc);font-size:20px;padding:0 10px}
+  .flow{display:flex;align-items:stretch;flex-wrap:wrap;margin:20px 0}
+  .flow .node{flex:1;min-width:140px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .flow .node b{display:block;font-size:13.5px;margin-bottom:3px}
+  .flow .node small{color:var(--mut);font-size:12px;line-height:1.4;display:block}
+  .flow .arrow{display:flex;align-items:center;color:var(--acc);font-size:18px;padding:0 8px}
   .gate{border-color:var(--acc)!important;box-shadow:0 0 0 1px var(--acc) inset}
   .gate b::after{content:" · human gate";color:var(--acc);font-size:11px;font-weight:600}
 
-  .outcome{font-size:14px;color:var(--acc2);margin-top:12px}
-  .outcome b{color:var(--acc2)}
-
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;transition:border-color .2s,box-shadow .2s,transform .2s}
-  .card:hover{border-color:var(--acc);box-shadow:0 10px 34px -12px rgba(34,211,238,.3);transform:translateY(-2px)}
-  .card h3{margin-top:0}
-  .card p{font-size:14.5px;color:var(--mut)}
+  .case{margin-top:40px}
+  .case h3{font-size:21px;margin-bottom:4px}
+  .case p{font-size:15.5px}
+  .stat{color:var(--good);font-size:14.5px;margin-top:10px}
+  .stat b{color:var(--good)}
+  ul.tight{margin:10px 0 0 20px}
+  ul.tight li{margin:8px 0;font-size:15px}
   .pill{display:inline-block;font-size:12.5px;color:var(--mut);border:1px solid var(--line);
     padding:3px 10px;border-radius:999px;margin:4px 6px 0 0;background:var(--bg2)}
-  ul.clean{margin:10px 0 0 18px} ul.clean li{margin:6px 0;font-size:14.5px}
-  .note{font-size:13.5px;color:var(--mut);border-left:3px solid var(--acc);padding:8px 14px;
-    background:var(--bg2);border-radius:0 8px 8px 0;margin-top:16px}
-  footer{padding:40px 0;color:var(--mut);font-size:14px}
+  footer{padding:36px 0;color:var(--mut);font-size:14px}
   @media(max-width:760px){
-    .hero h1{font-size:38px}.grid{grid-template-columns:1fr}
+    .hero h1{font-size:33px}
     .flow{flex-direction:column}.flow .arrow{transform:rotate(90deg);justify-content:center;padding:6px 0}
     nav .links{display:none}
     .proof .cell{min-width:45%}
-  }
-  .reveal{opacity:0;transform:translateY(14px);transition:all .6s ease}
-  .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none}
-    html{scroll-behavior:auto}
   }
 </style>
 </head>
@@ -122,14 +103,14 @@
 <nav><div class="wrap">
   <div class="brand">Scott Jacobson<span>.</span></div>
   <div class="links">
-    <a href="#work">Work</a><a href="#experience">Experience</a><a href="#stack">Stack</a><a href="resume.html">Résumé</a><a href="#contact">Contact</a>
+    <a href="#work">Work</a><a href="#experience">Experience</a><a href="resume.html">Résumé</a><a href="#contact">Contact</a>
   </div>
 </div></nav>
 
 <header class="hero wrap">
   <span class="tag">Open to remote AI / platform / automation engineering roles · US</span>
   <h1>Nearly three decades keeping production infrastructure alive. Now I build <em>the AI agents that do the work.</em></h1>
-  <p>I bridge the gap between hardcore infrastructure engineering and AI-native systems: platform engineer at Comcast with deep roots in virtualization, storage, and automation — now architecting agentic AI pipelines: local inference on owned hardware, human gates, and verified output. Machines execute. Humans decide.</p>
+  <p>I bridge the gap between hardcore infrastructure engineering and AI-native systems — agentic pipelines with human gates, local inference, and verified output. Machines execute. Humans decide.</p>
   <div class="cta">
     <a class="btn primary" href="#work">See the work</a>
     <a class="btn" href="resume.html">Résumé</a>
@@ -138,152 +119,92 @@
   </div>
   <div class="proof">
     <div class="cell"><b>20+</b><span>years in production infrastructure</span></div>
-    <div class="cell"><b>9</b><span>applicant-tracking submission engines built</span></div>
-    <div class="cell"><b>244 tok/s</b><span>local inference on owned hardware</span></div>
+    <div class="cell"><b>9</b><span>ATS submission engines built</span></div>
+    <div class="cell"><b>244 tok/s</b><span>local inference, owned hardware</span></div>
     <div class="cell"><b>0</b><span>unreviewed auto-submissions, ever</span></div>
   </div>
 </header>
 
-<section id="build"><div class="wrap reveal">
-  <h2><span class="num">How I build</span>Agentic engineering, honestly</h2>
-  <p class="lead">I don't just write code — I direct AI agents to build systems, then architect the guardrails, verify the output, and own the result. The agents execute; I make the judgment calls.</p>
-  <div class="grid">
-    <div class="card"><h3>Architect &amp; gate</h3><p>I design the system and set the invariants: eligibility gates, human-approval checkpoints, dry-run verification. Nothing consequential fires without a person saying so.</p></div>
-    <div class="card"><h3>Orchestrate agents</h3><p>I run AI agents against a local model endpoint, with reusable skills encoding hard-won operational knowledge so the work compounds instead of repeating.</p></div>
-    <div class="card"><h3>Verify &amp; own</h3><p>I check the agents' output against the source of truth before anything ships, and I treat failures as incidents to triage — store-level first, code second.</p></div>
-    <div class="card"><h3>Keep it portable</h3><p>Config, skills, and automation live in source control and a manifest, so the whole build can move to another machine in minutes — secrets re-deposited, never committed.</p></div>
-  </div>
-  <div class="note">The build is agent-assisted by design. That's the point: the skill is in the architecture, the guardrails, and the verification — not in typing every line by hand.</div>
-</div></section>
-
 <section id="work"><div class="wrap">
-  <div class="reveal">
-    <h2><span class="num">Selected work</span>Four case studies, real numbers</h2>
-    <p class="lead">Each one is a running system, not a demo — with the design decisions that made it reliable.</p>
-  </div>
+  <h2><span class="num">Selected work</span>Four running systems, real numbers</h2>
+  <p class="lead">Not demos — each runs today. I direct AI agents to build these systems; I own the architecture, the guardrails, and the verification.</p>
 
-  <div class="reveal" style="margin-top:48px">
-    <h2><span class="num">Case study 01</span>Job-search automation pipeline</h2>
-    <p class="lead">A human-gated pipeline that aggregates job listings across applicant-tracking systems, scores them against a weighted rubric, and only submits applications a person has approved.</p>
+  <div class="case">
+    <h3>01 · Job-search automation pipeline</h3>
+    <p>Aggregates listings across 7 applicant-tracking sources, scores them against a weighted rubric with hard eligibility gates, and submits only applications a human approved — dry-run form mapping first, real submission as a separate confirmed step.</p>
     <div class="flow">
       <div class="node"><b>Sources</b><small>Greenhouse · Lever · Ashby · Workday · Oracle CX · RemoteOK · LinkedIn</small></div>
       <div class="arrow">→</div>
-      <div class="node"><b>Scorer</b><small>Weighted rubric + hard eligibility gates (location / work mode)</small></div>
+      <div class="node"><b>Scorer</b><small>Weighted rubric + eligibility gates</small></div>
       <div class="arrow">→</div>
-      <div class="node gate"><b>Queue</b><small>Flags + a recommendation per listing</small></div>
+      <div class="node gate"><b>Queue</b><small>Human approval</small></div>
       <div class="arrow">→</div>
-      <div class="node"><b>Adapters</b><small>Per-ATS submission engines, dry-run form mapping</small></div>
+      <div class="node"><b>Adapters</b><small>9 per-ATS engines, dry-run</small></div>
       <div class="arrow">→</div>
-      <div class="node"><b>Digest</b><small>Daily Discord summary — new finds + action items</small></div>
+      <div class="node"><b>Digest</b><small>Daily Discord summary</small></div>
     </div>
-    <div class="outcome">Live today: <b>32 roles in the approval queue</b>, <b>13 fully tailored application packages</b>, <b>0 auto-submissions</b> — every apply approved by a human first.</div>
-    <h3>Design decisions that matter</h3>
-    <ul class="clean">
-      <li><b>Human-in-the-loop by construction.</b> The agent never auto-submits. Approval triggers a dry-run form mapping first; real submission is a separate, confirmed step.</li>
-      <li><b>Tailoring without invention.</b> Resume tailoring re-orders evidence to lead with the posting's core skills — it never adds claims that aren't true.</li>
-      <li><b>Per-ATS reality.</b> Each applicant system is its own adapter, because React forms, reCAPTCHA tiers, and upload quirks differ wildly; gated portals hand off to a person instead of spinning.</li>
+    <p class="stat"><b>32 roles queued · 13 tailored packages · 0 auto-submissions.</b> Tailoring re-orders real evidence to match each posting — it never invents claims.</p>
+  </div>
+
+  <div class="case">
+    <h3>02 · Local inference infrastructure</h3>
+    <p>llama.cpp serving Qwen-family models on a single RTX 5080 as an OpenAI-compatible endpoint. KV-streaming keeps ~128k context in system RAM; a memory guard refuses to start when resources are tight. A benchmark bake-off on real agent workloads picked the keeper: <b>10/10 clean runs at 244 tokens/sec</b>.</p>
+    <p class="stat"><b>Zero marginal cost per scheduled agent run</b> — the economics that make an always-on pipeline viable.</p>
+  </div>
+
+  <div class="case">
+    <h3>03 · Agentic skills system</h3>
+    <p>11 versioned, portable "skills" — compact units of operational knowledge the agents load on demand, so hard-won lessons compound instead of being re-learned. Public subset: <a href="https://github.com/sdjacobson/hermes-skills-public">hermes-skills-public</a> (9 skills).</p>
+    <p class="stat">The difference between an agent that retries blindly and one that knows the terrain.</p>
+  </div>
+
+  <div class="case">
+    <h3>04 · Agent operations platform</h3>
+    <ul class="tight">
+      <li><b>Secrets discipline.</b> Credentials in Windows Credential Manager; agents read names, never values. Nothing secret committed; an exposed token was rotated, not repeated.</li>
+      <li><b>Human-gated orchestration.</b> Cron-scheduled agents against the local endpoint; Discord carries digests and approvals. Consequential actions: dry-run → approve → submit.</li>
+      <li><b>Cost-engineered placement.</b> Heavy agentic work stays local at zero marginal cost; cheap stateless bursts go to the edge (Cloudflare Workers, Turso/D1, GitHub Actions CI).</li>
+      <li><b>Portable by construction.</b> Config, skills, and automation in source control plus a manifest — a new machine is clone, re-deposit secrets, go. Minutes, not days.</li>
     </ul>
   </div>
-
-  <div class="reveal" style="margin-top:64px">
-    <h2><span class="num">Case study 02</span>Local inference infrastructure</h2>
-    <p class="lead">Running the models that power the agents locally — an OpenAI-compatible endpoint on a single GPU, with memory engineered to fit and benchmarks to choose what to run.</p>
-    <div class="grid">
-      <div class="card"><h3>Serving</h3><p>llama.cpp-based serving of Qwen-family models on an RTX 5080 (16&nbsp;GB VRAM), exposed as an OpenAI-compatible API. KV-streaming keeps long contexts in system RAM; a memory guard refuses to start when resources are tight.</p></div>
-      <div class="card"><h3>Dual-provider</h3><p>Coexists with Ollama — switch the active backend by config, not by tearing anything down. The agents and the interactive tools can point at different models.</p></div>
-      <div class="card"><h3>Bake-offs</h3><p>Benchmarked candidate models on real agent workloads: one finished 13/15 cleanly, one was unusable (reasoning loops), and the keeper ran <b>10/10 at 244 tokens/sec</b> — which is what the scheduled agents use.</p></div>
-      <div class="card"><h3>Economics</h3><p>~128k context, 244 tok/s, and effectively zero marginal cost per call — the reason scheduled agent work runs on local inference instead of a metered API.</p></div>
-    </div>
-    <div class="outcome">Outcome: <b>zero-marginal-cost scheduled agents</b> — the economics that make an always-on automation pipeline viable.</div>
-  </div>
-
-  <div class="reveal" style="margin-top:64px">
-    <h2><span class="num">Case study 03</span>Agentic skills system</h2>
-    <p class="lead">Agent reliability is mostly encoded knowledge. I maintain 11 reusable "skills" — versioned, portable workflow knowledge the agents load on demand — so hard-won lessons compound instead of being re-learned.</p>
-    <div class="grid">
-      <div class="card"><h3>job-pipeline</h3><p>Applicant-tracking quirks, gate rules, digest formatting, and the approval flow — the operational memory behind case study 01.</p></div>
-      <div class="card"><h3>blackwell-local-inference</h3><p>VRAM and KV budgeting, memory-guard failures, and model-selection research for case study 02.</p></div>
-      <div class="card"><h3>inbound-email-provenance</h3><p>Verifying who actually sent a message before acting on it — provenance over display name.</p></div>
-      <div class="card"><h3>guardrail-enforcement</h3><p>Encoding claimed invariants as executable mechanisms, not prose or grep — so a rule can't be quietly violated.</p></div>
-    </div>
-    <p class="mut" style="margin-top:14px">A public subset ships at <a href="https://github.com/sdjacobson/hermes-skills-public">hermes-skills-public</a> (9 skills). Each is a compact, portable unit of operational knowledge — the difference between an agent that retries blindly and one that knows the terrain.</p>
-  </div>
-
-  <div class="reveal" style="margin-top:64px">
-    <h2><span class="num">Case study 04</span>Agent infrastructure &amp; operations</h2>
-    <p class="lead">The platform the agents run on — secrets that never leak, orchestration with human gates, cost-engineered placement of what runs local vs. cloud, and a build that moves between machines in minutes.</p>
-    <div class="grid">
-      <div class="card"><h3>Secrets discipline</h3><p>Credentials live in the Windows Credential Manager; the agent reads names and sources, never values. Runtime injection via a secrets helper, nothing secret committed, and an exposed token was rotated once rather than repeated.</p></div>
-      <div class="card"><h3>Orchestration &amp; human gates</h3><p>Cron-scheduled agents run against the local endpoint; a Discord interface carries digests and approvals. Consequential actions are gated end to end: dry-run, then a person approves, then submit.</p></div>
-      <div class="card"><h3>Cost engineering</h3><p>Scheduled work runs on local inference — zero marginal cost at 244 tokens/sec. A Cloudflare free tier was benchmarked for single-shot text (~55/day); the verdict was to keep agents local and offload only cheap one-shot calls.</p></div>
-      <div class="card"><h3>Cloud, pragmatically</h3><p>Serverless edge (Cloudflare Workers) for cheap stateless one-shots, a managed serverless database (Turso / D1) as the portable store, and GitHub Actions for CI — secrets injected at runtime, never baked into a deploy. The real skill is placement: heavy agentic work stays local at zero marginal cost, stateless bursts go to the edge.</p></div>
-      <div class="card"><h3>Portable by construction</h3><p>Config, skills, and automation live in source control plus a manifest. Moving to a new machine is clone, re-deposit secrets, go — minutes, not days.</p></div>
-    </div>
-    <div class="note">Hybrid by design: the agent runs in WSL while secrets and headed-browser logins live on the Windows side (Credential Manager, WSLg display) — each half doing what it does best.</div>
-  </div>
-
-  <div class="reveal" style="margin-top:40px">
-    <h3>Selected repos</h3>
-    <p class="mut"><a href="https://github.com/sdjacobson/hermes-skills-public">hermes-skills-public</a> — reusable agent workflow skills (public subset) &nbsp;·&nbsp; <a href="https://github.com/sdjacobson/sdjacobson.github.io">sdjacobson.github.io</a> — this site</p>
-  </div>
 </div></section>
 
-<section id="experience"><div class="wrap reveal">
-  <h2><span class="num">Experience</span>Professional background</h2>
-  <p class="lead">Nearly three decades building and automating infrastructure — from enterprise system administration to cloud and automation engineering at Comcast — now extending that foundation into agentic AI systems.</p>
-  <div class="grid">
-    <div class="card"><h3>Comcast · Engineer 4, Product Development &amp; Engineering <span class="mut" style="font-size:13px;font-weight:400">2021–present</span></h3><p>Cloud Solutions, Open Source Ambassador &amp; Developer Advocate. VMware Aria Automation (vRA / vRO), VMware Cloud Foundation 3.9–5.x, vSphere. Ansible, PowerShell, Python. Block &amp; object storage — vSAN, S3, EMC VNX, Dell PowerFlex, NetApp. HCI (Dell VxRail, Cisco UCS). NSX-T distributed firewall. Docker &amp; Kubernetes. ELK / Grafana. OpenStack automation with Terraform.</p></div>
-    <div class="card"><h3>Comcast · Engineer 3 <span class="mut" style="font-size:13px;font-weight:400">2019–2021</span></h3><p>VMware Cloud Foundation 3.x and vRealize Automation 8.x (JavaScript / TypeScript / PowerShell), vRA Build Tools. Managed a vSphere 6.x→7.x upgrade and decommission. Infrastructure-as-code with Terraform, configuration-as-code with Ansible.</p></div>
-    <div class="card"><h3>Turnberry Solutions (Comcast) · Support Engineer III <span class="mut" style="font-size:13px;font-weight:400">2016–2019</span></h3><p>Windows &amp; CentOS administration, MS SQL troubleshooting, IIS, Batch / PowerShell / Linux scripting, and monitoring stacks (Nagios, CollectD, Graphite, SiteScope).</p></div>
-    <div class="card"><h3>Sungard Availability Services · Systems &amp; Recovery Engineer <span class="mut" style="font-size:13px;font-weight:400">2013–2016</span></h3><p>Virtualization (ESXi, vCenter, SRM, Hyper-V, Citrix), backup &amp; recovery (NetBackup, CommVault, EMC, TSM), database recovery (MS SQL, MySQL, Oracle RAC), Linux administration, orchestration (Chef, Puppet, CFEngine), SAN / NAS provisioning (EMC VMAX, NetApp, 3Par).</p></div>
-  </div>
-  <p class="mut" style="margin-top:14px">Earlier (2000–2013): system administration and support roles across Windows and Linux — virtualization, storage, Active Directory, and networking — at DialConnection, Franklin Institute, Exodus24x7, and others. Hired and mentored engineers along the way — most recently recruiting OpenStack SRE and principal platform engineers for Comcast's Cloud Technologies team.</p>
-  <div class="note">Drexel University (Information Systems) · Linux Foundation Certified System Administrator (LFCS, 2015).</div>
-</div></section>
-
-<section id="stack"><div class="wrap reveal">
-  <h2><span class="num">Stack</span>What I reach for</h2>
-  <h3>Core</h3>
-  <div>
-    <span class="pill">Python</span><span class="pill">Playwright</span><span class="pill">SQLite</span>
-    <span class="pill">llama.cpp</span><span class="pill">Hermes Agent</span>
-    <span class="pill">Windows + WSL</span><span class="pill">Discord.py</span><span class="pill">Git / GitHub</span>
-  </div>
-  <h3>Cloud / serverless</h3>
-  <div>
-    <span class="pill">Cloudflare Workers</span><span class="pill">Turso (D1)</span><span class="pill">GitHub Actions</span>
-    <span class="pill">Serverless edge</span><span class="pill">Runtime secrets injection</span>
-  </div>
-  <h3>Infrastructure foundation</h3>
-  <div>
-    <span class="pill">VMware vSphere / VCF / Aria</span><span class="pill">Ansible</span><span class="pill">Terraform</span>
-    <span class="pill">Kubernetes / Docker</span><span class="pill">PowerShell</span><span class="pill">Linux (RHEL/CentOS)</span>
-    <span class="pill">ELK / Grafana</span><span class="pill">NSX-T</span><span class="pill">vSAN / S3 / PowerFlex</span>
-  </div>
-  <h3>Operating principles</h3>
-  <ul class="clean">
-    <li><b>Secrets discipline.</b> Credentials live in the Windows Credential Manager; the agent reads names and sources, never values — nothing secret is ever committed.</li>
-    <li><b>Orchestration.</b> Scheduled agents run on cron against the local endpoint; a Discord interface carries digests and approvals.</li>
-    <li><b>Portability.</b> Config, skills, and automation are captured in source control plus a manifest, so the build moves to a new machine in minutes.</li>
+<section id="experience"><div class="wrap">
+  <h2><span class="num">Experience</span>Where the fundamentals come from</h2>
+  <ul class="tight">
+    <li><b>Comcast — Engineer 4, Product Development &amp; Engineering (2021–present).</b> Cloud solutions &amp; open source ambassador. VMware Aria Automation (vRA/vRO), Cloud Foundation, vSphere; Ansible, Terraform, PowerShell, Python; vSAN/S3/PowerFlex storage; NSX-T; Docker &amp; Kubernetes; ELK/Grafana.</li>
+    <li><b>Comcast — Engineer 3 (2019–2021).</b> Deployed and managed Cloud Foundation 3.x; built vRA 8.x automation in JavaScript/TypeScript/PowerShell; led a vSphere 6.x→7.x upgrade and decommission.</li>
+    <li><b>Turnberry Solutions / Comcast — Support Engineer III (2016–2019).</b> Windows &amp; CentOS administration, MS SQL troubleshooting, IIS, and monitoring stacks (Nagios, Graphite, SiteScope).</li>
+    <li><b>Sungard Availability Services — Systems &amp; Recovery Engineer (2013–2016).</b> Enterprise backup/recovery and virtualization (NetBackup, CommVault, ESXi, SRM), database recovery, orchestration (Chef, Puppet), SAN/NAS provisioning.</li>
+    <li class="mut"><b>2000–2013:</b> system administration across Windows and Linux — virtualization, storage, Active Directory, networking. Hired and mentored along the way; most recently recruited OpenStack SRE and principal platform engineers for Comcast's Cloud Technologies team.</li>
   </ul>
+  <p class="mut" style="margin-top:14px;font-size:14px">Drexel University (Information Systems) · LFCS, Linux Foundation (2015) · Full detail in the <a href="resume.html">résumé</a>.</p>
 </div></section>
 
-<section id="contact" style="border-bottom:none"><div class="wrap reveal">
+<section id="stack"><div class="wrap">
+  <h2><span class="num">Stack</span>What I reach for</h2>
+  <p style="margin-top:12px">
+    <span class="pill">Python</span><span class="pill">Playwright</span><span class="pill">SQLite</span>
+    <span class="pill">llama.cpp</span><span class="pill">Hermes Agent</span><span class="pill">Windows + WSL</span>
+    <span class="pill">Git / GitHub</span><span class="pill">Cloudflare Workers</span><span class="pill">Turso / D1</span>
+    <span class="pill">GitHub Actions</span><span class="pill">VMware vSphere / VCF / Aria</span><span class="pill">Ansible</span>
+    <span class="pill">Terraform</span><span class="pill">Kubernetes / Docker</span><span class="pill">PowerShell</span>
+    <span class="pill">Linux (RHEL/CentOS)</span><span class="pill">ELK / Grafana</span>
+  </p>
+</div></section>
+
+<section id="contact" style="border-bottom:none"><div class="wrap">
   <h2><span class="num">Contact</span>Let's talk</h2>
-  <p class="lead">Nearly three decades of infrastructure fundamentals plus a working agentic-AI practice — looking for the next team to bring both to. Open to AI / automation / platform engineering roles, remote-first (US).</p>
-  <div class="cta" style="margin-top:22px">
+  <p class="lead">Nearly three decades of infrastructure fundamentals plus a working agentic-AI practice — open to AI / automation / platform engineering roles, remote-first (US).</p>
+  <div class="cta" style="margin-top:20px">
     <a class="btn primary" href="mailto:scottdjacobson@gmail.com">scottdjacobson@gmail.com</a>
     <a class="btn" href="https://www.linkedin.com/in/scottdavidjacobson">LinkedIn</a>
-    <a class="btn" href="resume.html">View résumé</a>
-    <a class="btn" href="https://github.com/sdjacobson">github.com/sdjacobson</a>
+    <a class="btn" href="resume.html">Résumé</a>
+    <a class="btn" href="https://github.com/sdjacobson">GitHub</a>
   </div>
 </div></section>
 
 <footer><div class="wrap">Scott Jacobson · Platform Engineer — Agentic AI Systems · Built with agentic tooling, directed and verified by hand.</div></footer>
 
-<script>
-  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script>
 </body>
 </html>
