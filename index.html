@@ -167,11 +167,12 @@
 
   <div class="reveal" style="margin-top:64px">
     <h2><span class="num">Case study 04</span>Agent infrastructure &amp; operations</h2>
-    <p class="lead">The platform the agents run on — secrets that never leak, orchestration with human gates, cost engineering, and a build that moves between machines in minutes.</p>
+    <p class="lead">The platform the agents run on — secrets that never leak, orchestration with human gates, cost-engineered placement of what runs local vs. cloud, and a build that moves between machines in minutes.</p>
     <div class="grid">
       <div class="card"><h3>Secrets discipline</h3><p>Credentials live in the Windows Credential Manager; the agent reads names and sources, never values. Runtime injection via a secrets helper, nothing secret committed, and an exposed token was rotated once rather than repeated.</p></div>
       <div class="card"><h3>Orchestration &amp; human gates</h3><p>Cron-scheduled agents run against the local endpoint; a Discord interface carries digests and approvals. Consequential actions are gated end to end: dry-run, then a person approves, then submit.</p></div>
       <div class="card"><h3>Cost engineering</h3><p>Scheduled work runs on local inference — zero marginal cost at 244 tokens/sec. A Cloudflare free tier was benchmarked for single-shot text (~55/day); the verdict was to keep agents local and offload only cheap one-shot calls.</p></div>
+      <div class="card"><h3>Cloud, pragmatically</h3><p>Serverless edge (Cloudflare Workers) for cheap stateless one-shots, a managed serverless database (Turso / D1) as the portable store, and GitHub Actions for CI — secrets injected at runtime, never baked into a deploy. The real skill is placement: heavy agentic work stays local at zero marginal cost, stateless bursts go to the edge.</p></div>
       <div class="card"><h3>Portable by construction</h3><p>Config, skills, and automation live in source control plus a manifest. Moving to a new machine is clone, re-deposit secrets, go — minutes, not days.</p></div>
     </div>
     <div class="note">Hybrid by design: the agent runs in WSL while secrets and headed-browser logins live on the Windows side (Credential Manager, WSLg display) — each half doing what it does best.</div>
@@ -185,11 +186,16 @@
 
 <section id="stack"><div class="wrap reveal">
   <h2><span class="num">Stack</span>What I reach for</h2>
+  <h3>Core</h3>
   <div>
-    <span class="pill">Python</span><span class="pill">Playwright</span><span class="pill">SQLite / Turso (D1)</span>
-    <span class="pill">llama.cpp / Strata</span><span class="pill">Hermes Agent</span><span class="pill">GitHub Actions</span>
-    <span class="pill">Windows + WSL</span><span class="pill">Discord.py</span><span class="pill">Cloudflare Workers</span>
-    <span class="pill">Git / GitHub</span>
+    <span class="pill">Python</span><span class="pill">Playwright</span><span class="pill">SQLite</span>
+    <span class="pill">llama.cpp / Strata</span><span class="pill">Hermes Agent</span>
+    <span class="pill">Windows + WSL</span><span class="pill">Discord.py</span><span class="pill">Git / GitHub</span>
+  </div>
+  <h3>Cloud / serverless</h3>
+  <div>
+    <span class="pill">Cloudflare Workers</span><span class="pill">Turso (D1)</span><span class="pill">GitHub Actions</span>
+    <span class="pill">Serverless edge</span><span class="pill">Runtime secrets injection</span>
   </div>
   <h3>Supporting infrastructure</h3>
   <ul class="clean">
