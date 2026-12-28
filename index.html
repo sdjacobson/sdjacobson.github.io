@@ -133,7 +133,7 @@
   <p class="lead">Not demos — each runs today. I direct AI agents to build these systems; I own the architecture, the guardrails, and the verification.</p>
 
   <div class="case">
-    <h3>01 · Job-search automation pipeline</h3>
+    <h3>Job-search automation pipeline</h3>
     <p>Aggregates listings across 7 applicant-tracking sources, scores them against a weighted rubric with hard eligibility gates, and submits only applications a human approved — dry-run form mapping first, real submission as a separate confirmed step.</p>
     <div class="flow">
       <div class="node"><b>Sources</b><small>Greenhouse · Lever · Ashby · Workday · Oracle CX · RemoteOK · LinkedIn</small></div>
@@ -150,19 +150,19 @@
   </div>
 
   <div class="case">
-    <h3>02 · Local inference infrastructure</h3>
+    <h3>Local inference infrastructure</h3>
     <p>llama.cpp serving Qwen-family models on a single RTX 5080 as an OpenAI-compatible endpoint. KV-streaming keeps ~128k context in system RAM; a memory guard refuses to start when resources are tight. A benchmark bake-off on real agent workloads picked the keeper: <b>10/10 clean runs at 244 tokens/sec</b>.</p>
     <p class="stat"><b>Zero marginal cost per scheduled agent run</b> — the economics that make an always-on pipeline viable.</p>
   </div>
 
   <div class="case">
-    <h3>03 · Agentic skills system</h3>
+    <h3>Agentic skills system</h3>
     <p>11 versioned, portable "skills" — compact units of operational knowledge the agents load on demand, so hard-won lessons compound instead of being re-learned. Public subset: <a href="https://github.com/sdjacobson/hermes-skills-public">hermes-skills-public</a> (9 skills).</p>
     <p class="stat">The difference between an agent that retries blindly and one that knows the terrain.</p>
   </div>
 
   <div class="case">
-    <h3>04 · Agent operations platform</h3>
+    <h3>Agent operations platform</h3>
     <ul class="tight">
       <li><b>Secrets discipline.</b> Credentials in Windows Credential Manager; agents read names, never values. Nothing secret committed; an exposed token was rotated, not repeated.</li>
       <li><b>Human-gated orchestration.</b> Cron-scheduled agents against the local endpoint; Discord carries digests and approvals. Consequential actions: dry-run → approve → submit.</li>
